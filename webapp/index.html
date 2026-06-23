@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sahte Yorum Tespit Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">YorumDetekt</span>
+      </div>
+      <div class="header-badge">NEÜ · Yapay Zekaya Giriş</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Sahte Yorum<br><span class="accent">Tespit Sistemi</span></h1>
+      <p class="subtitle">SVM ve Naive Bayes modellerini kullanarak yorumun gerçek mi sahte mi olduğunu analiz eder.</p>
+    </section>
+
+    <section class="card input-card">
+      <label class="input-label">Analiz edilecek yorumu girin</label>
+      <textarea id="yorumInput" placeholder="Örnek: This place is absolutely amazing! Best food I've ever had. Highly recommend to everyone!"></textarea>
+      <div class="char-count"><span id="charCount">0</span> karakter</div>
+      <button id="analyzeBtn" onclick="analiz()">
+        <span class="btn-text">Analiz Et</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </section>
+
+    <section id="sonuclarSection" class="results-section" style="display:none;">
+      <h2 class="results-title">Analiz Sonuçları</h2>
+
+      <div class="results-grid">
+
+        <!-- SVM -->
+        <div class="result-card" id="svmCard">
+          <div class="model-badge">SVM</div>
+          <div class="verdict" id="svmVerdict">—</div>
+          <div class="verdict-sub" id="svmSub">Destek Vektör Makinesi</div>
+          <div class="confidence-section">
+            <div class="conf-label">
+              <span>Güven Skoru</span>
+              <span id="svmGuven">—</span>
+            </div>
+            <div class="conf-bar-bg">
+              <div class="conf-bar" id="svmBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Naive Bayes -->
+        <div class="result-card" id="nbCard">
+          <div class="model-badge">NB</div>
+          <div class="verdict" id="nbVerdict">—</div>
+          <div class="verdict-sub" id="nbSub">Naive Bayes (Multinomial)</div>
+          <div class="confidence-section">
+            <div class="conf-label">
+              <span>Güven Skoru</span>
+              <span id="nbGuven">—</span>
+            </div>
+            <div class="conf-bar-bg">
+              <div class="conf-bar" id="nbBar"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Genel Karar -->
+      <div class="verdict-final" id="finalVerdict">
+        <div class="final-icon" id="finalIcon">?</div>
+        <div class="final-text">
+          <div class="final-label">Model Kararı</div>
+          <div class="final-result" id="finalResult">Analiz bekleniyor...</div>
+        </div>
+      </div>
+
+    </section>
+
+    <div id="hataMsg" class="hata-msg" style="display:none;"></div>
+    <div id="loadingSpinner" class="loading" style="display:none;">
+      <div class="spinner"></div>
+      <span>Analiz ediliyor...</span>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Sahte Yorum Tespit Sistemi · Rümeysa Tatlılıoğlu &nbsp;·&nbsp; Dilara Derindere &nbsp;·&nbsp; Rahime Kaya</p>
+    <p class="footer-sub">Danışman: Prof. Dr. Mehmet Hacıbeyoğlu</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
